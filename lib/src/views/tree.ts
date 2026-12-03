@@ -29,6 +29,7 @@ export class TreeView implements NGFFView {
       .attr('class', `${CSS_CLASS_PREFIX}graph`)
       .attr('width', '100%')
       .attr('height', '100%')
+      .attr('role', 'group')
       .style('touch-action', 'none')
       .on('click', (event) => {
         if (!(event.target instanceof SVGCircleElement)) {
@@ -53,6 +54,28 @@ export class TreeView implements NGFFView {
       .append('button')
       .text('Export PNG')
       .on('click', () => this.exportPNG());
+  }
+
+  private async handleSelectNode(target: EventTarget | null, node: D3Node) {
+    if ('path' in node.omeNode && node.omeNode.path && node.omeNode.type !== 'array') {
+      if (node.loaded) {
+        this.selectNode(node);
+      } else {
+        if (target instanceof SVGCircleElement) {
+          target.classList.add(`${CSS_CLASS_PREFIX}rotating-dash`);
+        }
+        await this.graph.loadNodeWithSignal(
+          node as D3Node & { omeNode: OmeNode & { path: OmePath } }
+        );
+        this.selectNode(node);
+        if (target instanceof SVGCircleElement) {
+          target.classList.remove(`${CSS_CLASS_PREFIX}rotating-dash`);
+        }
+        this.render();
+      }
+    } else {
+      this.selectNode(node);
+    }
   }
 
   public selectNode(node?: D3Node) {
@@ -199,28 +222,24 @@ export class TreeView implements NGFFView {
       )
       .attr('stroke-dasharray', (d) => (d.data.loaded ? 'none' : '10,5'))
       .attr('stroke-width', (d) => (d.data.selected ? 5 : 2))
-      .on('click', async (event, d) => {
-        const node = d.data;
-        if ('path' in node.omeNode && node.omeNode.path && node.omeNode.type !== 'array') {
-          if (node.loaded) {
-            this.selectNode(node);
-          } else {
-            if (event.target instanceof SVGCircleElement) {
-              event.target.classList.add(`${CSS_CLASS_PREFIX}rotating-dash`);
-            }
-            await this.graph.loadNodeWithSignal(
-              node as D3Node & { omeNode: OmeNode & { path: OmePath } }
-            );
-            this.selectNode(node);
-            if (event.target instanceof SVGCircleElement) {
-              event.target.classList.remove(`${CSS_CLASS_PREFIX}rotating-dash`);
-            }
-            this.render();
-          }
-        } else {
-          this.selectNode(node);
+      .attr('aria-labelledby', (d) => (d.data.omeNode.name ? `label-${d.id}` : null))
+      .attr('aria-label', (d) =>
+        d.data.omeNode.name
+          ? null
+          : d.data.omeNode.type === 'array'
+            ? `Array ${d.data.index}`
+            : d.data.id
+      )
+      .attr('tabindex', 0)
+      .attr('role', 'button')
+      .attr('style', 'border-radius: 50%')
+      .on('keydown', (event, d) => {
+        if (event.key === ' ' || event.key === 'Enter') {
+          event.preventDefault();
+          this.handleSelectNode(event.target, d.data);
         }
       })
+      .on('click', (event, d) => this.handleSelectNode(event.target, d.data))
       .on('mouseenter', (event, d) => {
         if (event.target instanceof SVGCircleElement) {
           const { omeNode } = d.data;
@@ -267,6 +286,7 @@ export class TreeView implements NGFFView {
       .enter()
       .append('text')
       .attr('class', 'node-label')
+      .attr('id', (d) => `label-${d.id}`)
       .attr('x', (d) => Number(d.x))
       .attr('y', (d) => Number(d.y) + 2 * CIRCLE_RADIUS + 5)
       .attr('text-anchor', 'middle')
