@@ -1,0 +1,24 @@
+{
+  "attributes": {
+    "ome": {
+      "version": "0.9dev4",
+      "type": "collection",
+      "id": "5a563561-045a-c4b3-21d3-47caaf2213d2",
+      "name": "My Collection",
+      "nodes": [
+        {
+          "type": "multiscale",
+          "id": "2af30595-7e45-a73f-e506-f0771180562c",
+          "name": "Multiscale 0",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./image-00"
+          }
+        }
+      ]
+    }
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}
