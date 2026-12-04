@@ -1,9 +1,17 @@
 {
-  "name": "ngff-rfc8-viewer",
+  "name": "@fractal-analytics-platform/ngff-rfc8-viewer",
   "description": "Viewer for NGFF RFC-8 collections",
   "license": "BSD-3-Clause",
   "version": "0.0.1",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fractal-analytics-platform/ngff-rfc8-viewer.git"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc && vite build",
     "test": "vitest",
@@ -28,7 +36,7 @@
     "vitest": "^5.1.1"
   },
   "dependencies": {
-    "@fractal-analytics-platform/ngff-rfc8-validator": "https://github.com/fractal-analytics-platform/ngff-rfc8-validator/releases/download/v0.0.5/ngff-rfc8-validator-v0.0.5.tgz",
+    "@fractal-analytics-platform/ngff-rfc8-validator": "^0.0.5",
     "d3": "^7.9.2",
     "ome-zarr.js": "^0.0.23"
   }
