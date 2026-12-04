@@ -9,7 +9,7 @@
         {
           "type": "multiscale",
           "id": "2af30595-7e45-a73f-e506-f0771180562c",
-          "name": "Multiscale 0",
+          "name": "My Multiscale",
           "path": {
             "type": "zarr",
             "format": "relative",

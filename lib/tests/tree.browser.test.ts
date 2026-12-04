@@ -1,5 +1,6 @@
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import '../src/style.css';
+import './test-style.css';
 import NGFFViewer from '../src/viewer';
 import { page } from 'vitest/browser';
 import { createSetQueryParams, mockSimpleGraph } from './mock/setup';
@@ -28,8 +29,9 @@ describe('TreeView', () => {
     await expect.element(page.getByRole('button', { name: 'My Collection' })).toBeInTheDocument();
 
     // Expand nodes
-    await page.getByRole('button', { name: 'Multiscale 0' }).click();
+    await page.getByRole('button', { name: 'My Multiscale' }).click();
     await page.getByRole('button', { name: 'Array 0' }).click();
+    await expect.element(page.getByRole('button', { name: 'Array 1' })).toBeInTheDocument();
     expect(fetch).toHaveBeenCalledTimes(5);
 
     // Export SVG
@@ -55,6 +57,7 @@ describe('TreeView', () => {
     await page.getByRole('button', { name: 'Load next level' }).click();
     expect(fetch).toHaveBeenCalledTimes(2);
     await expect.element(page.getByRole('button', { name: 'Array 0' })).toBeInTheDocument();
+    await expect.element(page.getByRole('button', { name: 'Array 1' })).toBeInTheDocument();
   });
 
   it('Load all nodes', async () => {
@@ -65,6 +68,7 @@ describe('TreeView', () => {
     await page.getByRole('button', { name: 'all' }).click();
     expect(fetch).toHaveBeenCalledTimes(2);
     await expect.element(page.getByRole('button', { name: 'Array 0' })).toBeInTheDocument();
+    await expect.element(page.getByRole('button', { name: 'Array 1' })).toBeInTheDocument();
   });
 
   it('Select node from URL', async () => {
@@ -77,6 +81,7 @@ describe('TreeView', () => {
     await page.getByRole('button', { name: 'Load next level' }).click();
     expect(fetch).toHaveBeenCalledTimes(4);
     await expect.element(page.getByRole('button', { name: 'Array 0' })).toBeInTheDocument();
+    await expect.element(page.getByRole('button', { name: 'Array 1' })).toBeInTheDocument();
   });
 
   async function render() {

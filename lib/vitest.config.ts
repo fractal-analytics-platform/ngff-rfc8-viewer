@@ -21,7 +21,9 @@ export default defineConfig({
           include: ['tests/**/*.browser.test.{ts,tsx}'],
           browser: {
             enabled: true,
-            provider: playwright(),
+            provider: playwright({
+              actionTimeout: 1000
+            }),
             headless: true,
             viewport: { width: 1920, height: 1280 },
             instances: [{ browser: 'chromium' }]
