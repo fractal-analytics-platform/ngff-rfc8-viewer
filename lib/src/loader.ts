@@ -1,5 +1,5 @@
 import type { NGFFResolver } from './resolver';
-import type { OmeNode } from './types';
+import type { OmeNode, ZarrArray } from './types';
 import { validateRequiredOmeStructure } from './validation';
 
 export class UntrustedDomainError extends Error {
@@ -24,7 +24,7 @@ export class NGFFLoader {
     return await this.loadNode(this.resolver.getSource());
   }
 
-  public async loadNode(source: string): Promise<OmeNode> {
+  public async fetchJson(source: string): Promise<any> {
     source = this.resolver.getAbsoluteUrl(source);
     const url = this.checkUrl(source);
     if (!this.trustedDomains.includes(url.hostname)) {
@@ -35,20 +35,39 @@ export class NGFFLoader {
       cache: 'no-cache'
     });
     if (response.ok) {
-      let data: any;
       try {
-        data = await response.json();
+        return await response.json();
       } catch {
         throw new Error(`Unable to load ${source}: invalid JSON content`);
       }
-      const ome = this.getOme(data);
-      validateRequiredOmeStructure(ome);
-      return ome;
     } else {
       throw new Error(
         `Unexpected response from server while loading ${source}. Status: ${response.status}`
       );
     }
+  }
+
+  public async loadNode(source: string): Promise<OmeNode> {
+    let data: any;
+    try {
+      data = await this.fetchJson(source);
+    } catch (err) {
+      throw new Error(`Failed to load node from ${source}: ${err}`, { cause: err });
+    }
+    const ome = this.getOme(data);
+    validateRequiredOmeStructure(ome);
+    return ome;
+  }
+
+  public async loadArray(source: string): Promise<ZarrArray> {
+    let data: any;
+    try {
+      data = await this.fetchJson(source);
+    } catch (err) {
+      throw new Error(`Failed to load node from ${source}: ${err}`, { cause: err });
+    }
+    const arr = this.getArray(data);
+    return arr;
   }
 
   public addTrustedDomain(domain: string) {
@@ -77,5 +96,19 @@ export class NGFFLoader {
       return data.attributes.ome;
     }
     throw new Error('Payload does not contain ome field');
+  }
+
+  private getArray(data: any): ZarrArray {
+    for (const attr of ['data_type', 'shape', 'dimension_names', 'chunk_grid']) {
+      if (!(attr in data)) {
+        throw new Error(`Missing required attribute ${attr} in array data`);
+      }
+    }
+    return {
+      data_type: data.data_type,
+      shape: data.shape,
+      dimension_names: data.dimension_names,
+      chunk_grid: data.chunk_grid
+    };
   }
 }

@@ -118,7 +118,9 @@ export class NGFFGraph {
   }
 
   /** Loads a node, signalling loading state to listeners. */
-  public async loadNodeWithSignal(node: D3Node & { omeNode: OmeNode & { path: OmePath } }) {
+  public async loadNodeWithSignal(
+    node: D3Node & { omeNode: OmeNode | (OmeArray & { path: OmePath }) }
+  ) {
     this.signalLoading(true);
     try {
       await this.loadNode(node);
@@ -195,8 +197,8 @@ export class NGFFGraph {
       let loaded = false;
       for (const leave of this.hierarchy!.leaves()) {
         if ('path' in leave.data.omeNode) {
-          const node = leave.data as D3Node & { omeNode: OmeNode & { path: OmePath } };
-          if (!node.loaded && !node.error && !(node.omeNode.type === 'array')) {
+          const node = leave.data as D3Node & { omeNode: OmeNode | (OmeArray & { path: OmePath }) };
+          if (!node.loaded && !node.error) {
             await this.loadNode(node);
             loaded = true;
           }
@@ -229,17 +231,38 @@ export class NGFFGraph {
     }
   }
 
-  public async loadNode(node: D3Node & { omeNode: OmeNode & { path: OmePath } }) {
-    if (node.loading || node.loaded || node.error || node.omeNode.type === 'array') {
+  public async loadNode(node: D3Node & { omeNode: OmeNode | (OmeArray & { path: OmePath }) }) {
+    if (node.loading || node.loaded || node.error) {
       return;
     }
     node.loading = true;
     try {
       const loadPath = this.resolver.resolveNode(node);
       node.resolvedPath = loadPath;
-      const ome = await this.loader.loadNode(loadPath);
-      this.updateNode(node, ome);
-      this.appendSubtree(node, ome, loadPath);
+
+      if (node.omeNode.type === 'array') {
+        // For array nodes, we just load the zarr.json to mark them as loaded
+        const arr = await this.loader.loadArray(loadPath);
+        node.loaded = true;
+        // equivalent to updateNode() - remove the 'path'
+        if ('path' in node.omeNode && node.omeNode.path) {
+          // replace 'path' with 'arr':OmeArray
+          const omeArr: OmeArray = {
+            type: 'array',
+            name: node.omeNode.name,
+            downsamplingTransformations: node.omeNode.downsamplingTransformations,
+            arr: arr
+          } as OmeArray;
+          console.log('Constructed OmeArray:', omeArr);
+          // Type OmeArray is not assignable to...
+          // node.omeNode = omeArr;
+        }
+      } else {
+        // For non-array nodes, load the OME node data
+        const ome = await this.loader.loadNode(loadPath);
+        this.updateNode(node, ome);
+        this.appendSubtree(node, ome, loadPath);
+      }
     } catch (err) {
       if (err instanceof UntrustedDomainError) {
         node.loading = false;
@@ -262,7 +285,7 @@ export class NGFFGraph {
     node.loading = false;
   }
 
-  private updateNode(node: D3Node, ome: OmeNode) {
+  private updateNode(node: D3Node, ome: OmeNode | OmeArray) {
     node.loaded = true;
     node.omeNode = { ...ome };
   }

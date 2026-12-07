@@ -36,12 +36,18 @@ export type Scene = {
 
 export type Trait = Scene;
 
+export type ZarrArray = {
+  data_type: string;
+  shape: number[];
+  dimension_names: string[];
+  chunk_grid: { [key: string]: Any };
+};
+
 export type OmeArray = {
   type: 'array';
   name?: string;
-  path?: OmePath;
   downsamplingTransformations?: DownsamplingTransformation[];
-};
+} & ({ arr: ZarrArray } | { path: OmePath });
 
 export type OmeNode = BaseOmeNode | CollectionOmeNode | MultiscaleOmeNode;
 
