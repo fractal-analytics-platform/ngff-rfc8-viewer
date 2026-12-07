@@ -246,16 +246,11 @@ export class NGFFGraph {
         node.loaded = true;
         // equivalent to updateNode() - remove the 'path'
         if ('path' in node.omeNode && node.omeNode.path) {
-          // replace 'path' with 'arr':OmeArray
-          const omeArr: OmeArray = {
-            type: 'array',
-            name: node.omeNode.name,
-            downsamplingTransformations: node.omeNode.downsamplingTransformations,
-            arr: arr
-          } as OmeArray;
-          console.log('Constructed OmeArray:', omeArr);
-          // Type OmeArray is not assignable to...
-          // node.omeNode = omeArr;
+          // add the 'arr' property to the omeNode
+          node.omeNode = { ...node.omeNode, arr: arr };
+          // if ('path' in node.omeNode) {
+          //   delete node.omeNode.path;
+          // }
         }
       } else {
         // For non-array nodes, load the OME node data
