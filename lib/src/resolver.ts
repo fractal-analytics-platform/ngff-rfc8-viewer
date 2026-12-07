@@ -47,7 +47,6 @@ export class NGFFResolver {
 
       const parentDir = this.getDirectory(node.resolvedPath);
       const resolvedPath = this.resolvePath(parentDir, node.omeNode.path.href, absolute);
-      console.log(`resolveNode() parentDir ${parentDir} resolvedPath: ${resolvedPath}`);
 
       if (['zarr'].includes(node.omeNode.path.type) && !node.omeNode.path.href.endsWith('.json')) {
         return `${resolvedPath}/zarr.json`;
