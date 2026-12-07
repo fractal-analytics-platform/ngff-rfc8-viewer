@@ -4,6 +4,10 @@ import { NGFFLoader, UntrustedDomainError } from './loader';
 import type { NGFFResolver } from './resolver';
 import type { NGFFGraphPage } from './pages/graph';
 
+function isOmeArrayWithPath(node: OmeNode | OmeArray): node is OmeArray & { path: OmePath } {
+  return node.type === 'array' && 'path' in node;
+}
+
 export class NGFFGraph {
   private page: NGFFGraphPage;
   private resolver: NGFFResolver;
@@ -231,7 +235,7 @@ export class NGFFGraph {
     }
   }
 
-  public async loadNode(node: D3Node & { omeNode: OmeNode | (OmeArray & { path: OmePath }) }) {
+  public async loadNode(node: D3Node) {
     if (node.loading || node.loaded || node.error) {
       return;
     }
@@ -245,12 +249,11 @@ export class NGFFGraph {
         const arr = await this.loader.loadArray(loadPath);
         node.loaded = true;
         // equivalent to updateNode() - remove the 'path'
-        if ('path' in node.omeNode && node.omeNode.path) {
-          // add the 'arr' property to the omeNode
-          node.omeNode = { ...node.omeNode, arr: arr };
-          // if ('path' in node.omeNode) {
-          //   delete node.omeNode.path;
-          // }
+        if (isOmeArrayWithPath(node.omeNode)) {
+          const { path, ...arrayWithoutPath } = node.omeNode;
+          if (path) {
+            node.omeNode = { ...arrayWithoutPath, arr };
+          }
         }
       } else {
         // For non-array nodes, load the OME node data
