@@ -48,24 +48,14 @@ export class NGFFLoader {
   }
 
   public async loadNode(source: string): Promise<OmeNode> {
-    let data: any;
-    try {
-      data = await this.fetchJson(source);
-    } catch (err) {
-      throw new Error(`Failed to load node from ${source}: ${err}`, { cause: err });
-    }
+    const data = await this.fetchJson(source);
     const ome = this.getOme(data);
     validateRequiredOmeStructure(ome);
     return ome;
   }
 
   public async loadArray(source: string): Promise<ZarrArray> {
-    let data: any;
-    try {
-      data = await this.fetchJson(source);
-    } catch (err) {
-      throw new Error(`Failed to load node from ${source}: ${err}`, { cause: err });
-    }
+    const data = await this.fetchJson(source);
     const arr = this.getArray(data);
     return arr;
   }
