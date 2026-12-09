@@ -201,7 +201,7 @@ export class TreeView implements NGFFView {
       .attr('stroke-width', (d) => (d.data.selected ? 5 : 2))
       .on('click', async (event, d) => {
         const node = d.data;
-        if ('path' in node.omeNode && node.omeNode.path && node.omeNode.type !== 'array') {
+        if ('path' in node.omeNode && node.omeNode.path) {
           if (node.loaded) {
             this.selectNode(node);
           } else {

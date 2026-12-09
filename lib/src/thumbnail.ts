@@ -53,17 +53,18 @@ export function createThumbnailImg(
 
   function createDataset(node: OmeArray): omezarr.Dataset | undefined {
     if ('downsamplingTransformations' in node && node.downsamplingTransformations) {
+      const path = 'path' in node && node.path ? node.path.href : '';
       const scaleTransform = node.downsamplingTransformations.find((ct) => ct.type === 'scale');
       if (!scaleTransform?.scale) {
-        showError('No scale transformation found for node: ' + node.path!.href);
-        console.log('No scale transformation found for node: ' + node.path!.href);
+        showError('No scale transformation found for node: ' + path);
+        console.log('No scale transformation found for node: ' + path);
         return {
-          path: node.path!.href,
+          path: path,
           coordinateTransformations: []
         };
       }
       return {
-        path: node.path!.href,
+        path: path,
         coordinateTransformations: [
           {
             type: 'scale' as const,
