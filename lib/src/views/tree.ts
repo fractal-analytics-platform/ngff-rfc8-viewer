@@ -57,7 +57,7 @@ export class TreeView implements NGFFView {
   }
 
   private async handleSelectNode(target: EventTarget | null, node: D3Node) {
-    if ('path' in node.omeNode && node.omeNode.path && node.omeNode.type !== 'array') {
+    if ('path' in node.omeNode && node.omeNode.path) {
       if (node.loaded) {
         this.selectNode(node);
       } else {

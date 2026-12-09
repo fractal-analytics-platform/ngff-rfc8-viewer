@@ -1,5 +1,7 @@
 # Metadata viewer for NGFF RFC-8 collections
 
+[![npm version](https://img.shields.io/npm/v/@fractal-analytics-platform/ngff-rfc8-viewer)](https://www.npmjs.com/package/@fractal-analytics-platform/ngff-rfc8-viewer)
+
 Web viewer for the NGFF RFC-8 collections metadata - see https://ngff.openmicroscopy.org/rfc/8/index.html.
 
 ⚠️ **WARNING**: This project is a proof of concept. It is experimental, unstable, and not intended for production use. Its functionality will evolve with RFC-8 progress.
@@ -33,6 +35,8 @@ npm run build
 
 ## How to include the library
 
+### With plain HTML
+
 You can use the library including the files built in `lib/dist` in a HTML page:
 
 ```html
@@ -40,7 +44,33 @@ You can use the library including the files built in `lib/dist` in a HTML page:
 <script src="ngff-rfc8-viewer.umd.cjs"></script>
 ```
 
+Then instantiate a `NGFFViewer` class passing the id of the viewer div:
+
+```html
+<div id="viewer"></div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  new NGFFViewer('viewer');
+});
+</script>
+```
+
 Have a look at the `index.html` source for a complete example.
+
+### With npm
+
+Install the library with:
+
+```bash
+npm i @fractal-analytics-platform/ngff-rfc8-viewer
+```
+
+Then include it in you project:
+
+```javascript
+import '@fractal-analytics-platform/ngff-rfc8-viewer/ngff-rfc8-viewer.css';
+import NGFFViewer from '@fractal-analytics-platform/ngff-rfc8-viewer';
+```
 
 ## Development
 
