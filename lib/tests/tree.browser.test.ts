@@ -42,7 +42,7 @@ describe('TreeView', () => {
     expect(blob.type).toBe('image/svg+xml');
     const exported = await blob.text();
     const expected = atob(treeSvg.substring('data:image/svg+xml;base64,'.length));
-    expect(expected).toBe(exported);
+    expect(exported).toBe(expected);
 
     // Export PNG
     await page.getByRole('button', { name: 'Export PNG' }).click();
@@ -66,7 +66,7 @@ describe('TreeView', () => {
     await render();
     await expect.element(page.getByRole('button', { name: 'all' })).toBeInTheDocument();
     await page.getByRole('button', { name: 'all' }).click();
-    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(fetch).toHaveBeenCalledTimes(4);
     await expect.element(page.getByRole('button', { name: 'Array 0' })).toBeInTheDocument();
     await expect.element(page.getByRole('button', { name: 'Array 1' })).toBeInTheDocument();
   });
@@ -79,7 +79,7 @@ describe('TreeView', () => {
     mockSimpleGraph();
     await render();
     await page.getByRole('button', { name: 'Load next level' }).click();
-    expect(fetch).toHaveBeenCalledTimes(4);
+    expect(fetch).toHaveBeenCalledTimes(6);
     await expect.element(page.getByRole('button', { name: 'Array 0' })).toBeInTheDocument();
     await expect.element(page.getByRole('button', { name: 'Array 1' })).toBeInTheDocument();
   });

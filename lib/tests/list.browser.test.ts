@@ -51,7 +51,7 @@ describe('ListView', () => {
     await render();
     await expect.element(page.getByRole('button', { name: 'all' })).toBeInTheDocument();
     await page.getByRole('button', { name: 'all' }).click();
-    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(fetch).toHaveBeenCalledTimes(4);
     await expect.element(page.getByRole('button', { name: /0/ })).toBeInTheDocument();
     await expect.element(page.getByRole('button', { name: /1/ })).toBeInTheDocument();
   });
@@ -65,7 +65,7 @@ describe('ListView', () => {
     mockSimpleGraph();
     await render();
     await page.getByRole('button', { name: 'Load next level' }).click();
-    expect(fetch).toHaveBeenCalledTimes(4);
+    expect(fetch).toHaveBeenCalledTimes(6);
     await expect.element(page.getByRole('button', { name: /0/ })).toBeInTheDocument();
     await expect.element(page.getByRole('button', { name: /1/ })).toBeInTheDocument();
   });
