@@ -1,6 +1,6 @@
 import { validate } from '@fractal-analytics-platform/ngff-rfc8-validator';
 import { CSS_CLASS_PREFIX } from './constants';
-import type { D3Node } from './types';
+import type { D3Node, OmeArray } from './types';
 import { NGFFGraph } from './graph';
 import { createThumbnailImg } from './thumbnail';
 import type { NGFFResolver } from './resolver';
@@ -141,7 +141,7 @@ export class NGFFSidebar {
         this.content.appendChild(createThumbnailImg(node, baseUrl, 150, children));
       }
     } else if (node.omeNode.type === 'array') {
-      this.addArrayInfo(fullUrl);
+      this.addArrayInfo(node.omeNode as OmeArray);
     }
 
     this.addFieldValue(node.omeNode, 'coordinateTransformations', 'Coordinate Transformations');
@@ -209,20 +209,16 @@ export class NGFFSidebar {
     return { ome: omeNode };
   }
 
-  private async addArrayInfo(url: string) {
+  private async addArrayInfo(arrNode: OmeArray) {
+    if (!('arr' in arrNode)) {
+      return;
+    }
     try {
-      const response = await fetch(url);
-      if (response.ok) {
-        const data = await response.json();
-        this.addKeyValue('Data Type', data.data_type, 'code');
-        this.addKeyValue('Shape', JSON.stringify(data.shape), 'code');
-        this.addKeyValue('Dimensions', JSON.stringify(data.dimension_names), 'code');
-        this.addFieldValue(data, 'chunk_grid', 'Chunk grid');
-      } else {
-        this.addErrorElement(
-          `Unable to fetch array info. Server replied with ${response.status} status.`
-        );
-      }
+      const arr = arrNode.arr;
+      this.addKeyValue('Data Type', arr.data_type, 'code');
+      this.addKeyValue('Shape', JSON.stringify(arr.shape), 'code');
+      this.addKeyValue('Dimensions', JSON.stringify(arr.dimension_names), 'code');
+      this.addFieldValue(arr, 'chunk_grid', 'Chunk grid');
     } catch (err) {
       this.addErrorElement(
         `Error while adding array info. Cause is: ${err instanceof Error ? err.message : 'Unexpected error'}`
