@@ -2,7 +2,7 @@
   "name": "@fractal-analytics-platform/ngff-rfc8-viewer",
   "description": "Viewer for NGFF RFC-8 collections",
   "license": "BSD-3-Clause",
-  "version": "0.0.2-a1",
+  "version": "0.0.2-a2",
   "type": "module",
   "repository": {
     "type": "git",
