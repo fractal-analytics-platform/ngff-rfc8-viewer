@@ -4,6 +4,11 @@
 
 .ngff-rfc8-viewer-body {
   font-family: Arial, sans-serif;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
 }
 
 .ngff-rfc8-viewer-container {
