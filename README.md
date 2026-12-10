@@ -69,7 +69,7 @@ Then include it in you project:
 
 ```javascript
 import '@fractal-analytics-platform/ngff-rfc8-viewer/ngff-rfc8-viewer.css';
-import NGFFViewer from '@fractal-analytics-platform/ngff-rfc8-viewer';
+import { NGFFViewer } from '@fractal-analytics-platform/ngff-rfc8-viewer';
 ```
 
 ## Development

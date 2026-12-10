@@ -2,14 +2,14 @@ import * as d3 from 'd3';
 import type { D3Node, ExtraEdgesFn, OmeArray, OmeNode, OmePath } from './types';
 import { NGFFLoader, UntrustedDomainError } from './loader';
 import type { NGFFResolver } from './resolver';
-import type { NGFFGraphPage } from './pages/graph';
+import type { NGFFGraphContainer } from './pages/graph';
 
 function isOmeArrayWithPath(node: OmeNode | OmeArray): node is OmeArray & { path: OmePath } {
   return node.type === 'array' && 'path' in node;
 }
 
 export class NGFFGraph {
-  private page: NGFFGraphPage;
+  private page: NGFFGraphContainer;
   private resolver: NGFFResolver;
   private loader: NGFFLoader;
   private autoloadDepth: number;
@@ -21,7 +21,7 @@ export class NGFFGraph {
   private hierarchy: d3.HierarchyNode<D3Node> | undefined;
 
   constructor(
-    page: NGFFGraphPage,
+    page: NGFFGraphContainer,
     resolver: NGFFResolver,
     autoloadDepth: number,
     computeExtraEdges: ExtraEdgesFn | undefined = undefined
