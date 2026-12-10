@@ -13,7 +13,13 @@ import { TreeView } from '../views/tree';
 
 type ViewType = 'tree' | 'images' | 'list';
 
-export class NGFFGraphPage {
+export interface NGFFGraphContainer {
+  signalLoading(loading: boolean): void;
+  signalError(err: unknown): void;
+  signalNodeSelected(node?: D3Node): void;
+}
+
+export class NGFFGraphPage implements NGFFGraphContainer {
   private viewer: NGFFViewer;
   private graph: NGFFGraph;
   private controlPanel: NGFFControlPanel;
