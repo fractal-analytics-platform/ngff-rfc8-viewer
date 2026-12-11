@@ -1,0 +1,69 @@
+{
+  "attributes": {
+    "ome": {
+      "version": "0.9dev4",
+      "type": "multiscale",
+      "id": "2af30595-7e45-a73f-e506-f0771180562c",
+      "name": "My Multiscale",
+      "coordinateSystems": [
+        {
+          "type": "coordinate_system",
+          "id": "29c85b73-77cb-6c2b-80f7-ffaa71156f93",
+          "name": "physical",
+          "axes": [
+            {
+              "name": "y",
+              "type": "space",
+              "unit": "micrometer"
+            },
+            {
+              "name": "x",
+              "type": "space",
+              "unit": "micrometer"
+            }
+          ]
+        }
+      ],
+      "coordinateTransformations": [
+        {
+          "input": {
+            "type": "multiscale",
+            "ref": "2af30595-7e45-a73f-e506-f0771180562c"
+          },
+          "output": {
+            "type": "coordinate_system",
+            "ref": "29c85b73-77cb-6c2b-80f7-ffaa71156f93"
+          },
+          "type": "scale",
+          "scale": [0.1, 0.1]
+        }
+      ],
+      "data": [
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./s0"
+          }
+        },
+        {
+          "type": "array",
+          "path": {
+            "type": "zarr",
+            "format": "relative",
+            "href": "./s1"
+          },
+          "downsamplingTransformations": [
+            {
+              "type": "scale",
+              "scale": [2.0, 2.0]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}
